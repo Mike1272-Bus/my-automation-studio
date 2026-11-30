@@ -73,8 +73,19 @@ h1 em{font-style:normal;color:var(--or)}
 .lux h1{color:#17130f;text-shadow:0 2px 24px rgba(206,207,208,.9)}
 .lux h1 em{color:#d46a00}
 .lux .lead{color:#3d3833;font-weight:500;text-shadow:0 1px 14px rgba(206,207,208,1)}
-.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
 .btn-dark{background:#17130f;color:#fff}
+.scene{position:relative;height:clamp(320px,52vw,440px);perspective:1100px;margin:6px auto 10px;display:grid;place-items:center}
+.ring{position:relative;width:clamp(170px,26vw,240px);aspect-ratio:7/8.8;transform-style:preserve-3d;animation:ringspin 18s linear infinite}
+.face{position:absolute;inset:0;margin:0;border-radius:22px;overflow:hidden;transform:rotateY(calc(var(--i)*90deg)) translateZ(clamp(130px,20vw,185px));box-shadow:0 30px 50px rgba(23,19,15,.28);border:4px solid #fff;background:#ddd}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.floor{position:absolute;bottom:4%;width:min(520px,80%);height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(23,19,15,.28),transparent);filter:blur(4px)}
+@keyframes ringspin{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(-360deg)}}
+.scene:hover .ring,.scene:active .ring{animation-play-state:paused}
+.lux .hero{padding:24px 0 0!important;margin:0!important}
+.lux{min-height:auto!important}
+.credit{font-size:12px;color:#5c544b;text-align:center;margin:0 0 26px}
+@media(prefers-reduced-motion:reduce){.ring{animation:none;transform:rotateX(-8deg) rotateY(-20deg)}}
 .vids{padding:40px 0 10px}
 .sec-t{font:600 clamp(22px,3vw,32px)/1.15 Unbounded,sans-serif;margin:0 0 6px;text-align:center}
 .sec-s{color:var(--mute);text-align:center;margin:0 0 28px}
@@ -114,51 +125,28 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 0 30px}
 </svg>
 
 <section class="lux">
-<video class="wm" id="wm" src="hero-ecouteurs.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
 <div class="wrap lux-in">
   <nav class="nav" aria-label="Navigation">
     <a class="brand" href="#top"><span class="dot" aria-hidden="true">M</span>My automation</a>
     <a class="btn btn-wa btn-sm js-wa" href="#fin"><svg class="wa-i" aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
   </nav>
-
   <header class="hero" id="top">
     <h1>Vos produits méritent des <em>pubs vidéo</em> qui donnent envie d'acheter</h1>
     <p class="lead">Nous créons vos publicités vidéo en 3D, motion design, avatar IA et film cinématique, prêtes pour Facebook, Instagram, TikTok et WhatsApp.</p>
-    <div class="hero-cta"><a class="btn btn-wa js-wa" href="#fin"><svg class="wa-i" aria-hidden="true"><use href="#wa"/></svg>Commander ma vidéo</a><a class="btn btn-dark" href="#v1">Voir nos vidéos</a></div>
   </header>
+  <div class="scene" aria-label="Carrousel de produits tech en rotation">
+    <div class="ring">
+      <figure class="face" style="--i:0"><img src="https://images.unsplash.com/photo-1737291937135-3a0fcb5e0c44?w=700&q=80&auto=format&fit=crop&h=880" alt="Casque audio crème qui flotte" loading="eager"></figure>
+      <figure class="face" style="--i:1"><img src="https://images.unsplash.com/photo-1771707164842-5d706fb4216a?w=700&q=80&auto=format&fit=crop&h=880" alt="Écouteurs sans fil blancs dans leur boîtier" loading="eager"></figure>
+      <figure class="face" style="--i:2"><img src="https://images.unsplash.com/photo-1792779575776-ed17670deddf?w=700&q=80&auto=format&fit=crop&h=880" alt="Casque audio vert menthe" loading="eager"></figure>
+      <figure class="face" style="--i:3"><img src="https://images.unsplash.com/photo-1753973169894-ba4ebd59aff7?w=700&q=80&auto=format&fit=crop&h=880" alt="Écouteurs noirs et leur boîtier de charge" loading="eager"></figure>
+    </div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+  <div class="hero-cta"><a class="btn btn-wa js-wa" href="#fin"><svg class="wa-i" aria-hidden="true"><use href="#wa"/></svg>Commander ma vidéo</a><a class="btn btn-dark" href="#v1">Voir nos vidéos</a></div>
+  <p class="credit">Photos produits : Kamran Abdullayev, Myron Mott, Moment InFocus et Andrey Matveev sur Unsplash</p>
 </div>
 </section>
-<div class="wrap">
-
-  <section class="show" aria-label="Vitrine 3D">
-    <aside class="panel l">
-      <p class="ptitle">NOS RENDUS 3D</p>
-      <p class="psub">Choisissez un produit</p>
-      <div class="minis" id="minis"></div>
-    </aside>
-
-    <div class="card">
-      <button class="arrow prev" id="prev" type="button" aria-label="Produit précédent"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="arrow next" id="next" type="button" aria-label="Produit suivant"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <h2 id="p-name">Votre casque audio</h2>
-      <p class="tagl" id="p-tag">PUB PRODUIT 3D</p>
-      <div class="stage"><div class="dots" aria-hidden="true"></div><img id="p-img" src="p-casque.png" alt="Casque audio blanc et orange rendu en 3D par My automation"></div>
-      <div class="thumbs" id="thumbs"></div>
-      <a class="btn btn-wa js-wa" href="#fin"><svg class="wa-i" aria-hidden="true"><use href="#wa"/></svg>Je veux cette pub</a>
-    </div>
-
-    <aside class="panel r">
-      <p class="ptitle">CE QUE NOUS FAISONS</p>
-      <p class="psub">Trois styles de publicité</p>
-      <div class="serv">
-        <a class="sv" href="#v1"><b>01</b><span>Motion design 3D</span></a>
-        <a class="sv" href="#v2"><b>02</b><span>Avatar IA, vidéo UGC</span></a>
-        <a class="sv" href="#v3"><b>03</b><span>Film produit cinématique</span></a>
-      </div>
-      <div class="fmt"><div>Facebook</div><div>Instagram</div><div>TikTok</div><div>WhatsApp</div></div>
-    </aside>
-  </section>
-</div>
 
 <main class="wrap vids">
   <h2 class="sec-t">Nos vidéos</h2>
@@ -229,28 +217,6 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 0 30px}
   document.querySelectorAll(".js-wa").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("num-line").textContent = "WhatsApp : " + DISPLAY;
 
-  const P = [
-    { img: "p-casque.png", name: "Votre casque audio", tag: "PUB PRODUIT 3D", alt: "Casque audio blanc et orange rendu en 3D par My automation" },
-    { img: "p-parfum.png", name: "Votre parfum", tag: "FILM PRODUIT CINÉMATIQUE", alt: "Flacon de parfum rendu en 3D par My automation" },
-    { img: "p-phone.png", name: "Votre promo", tag: "MOTION DESIGN 3D", alt: "Smartphone 3D affichant une publicité de soldes" },
-    { img: "p-gift.png", name: "Vos fêtes", tag: "PACK FIN D'ANNÉE", alt: "Coffret cadeau noir et orange rendu en 3D" }
-  ];
-  let i = 0;
-  const img = document.getElementById("p-img"), nm = document.getElementById("p-name"), tg = document.getElementById("p-tag");
-  const thumbs = document.getElementById("thumbs"), minis = document.getElementById("minis");
-  thumbs.innerHTML = P.map((p, k) => '<button class="th" type="button" data-k="' + k + '" aria-label="' + p.name + '"><img src="' + p.img + '" alt=""></button>').join("");
-  minis.innerHTML = P.map((p, k) => '<button class="mini" type="button" data-k="' + k + '" aria-label="' + p.name + '"><img src="' + p.img + '" alt=""></button>').join("");
-  function show(k) {
-    i = (k + P.length) % P.length;
-    const p = P[i];
-    img.src = p.img; img.alt = p.alt; nm.textContent = p.name; tg.textContent = p.tag;
-    document.querySelectorAll(".th,.mini").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.k === i)));
-  }
-  document.getElementById("prev").addEventListener("click", () => show(i - 1));
-  document.getElementById("next").addEventListener("click", () => show(i + 1));
-  [thumbs, minis].forEach(el => el.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) show(+b.dataset.k); }));
-  document.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
-  show(0);
 }
 </script>
 </body>
